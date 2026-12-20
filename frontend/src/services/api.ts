@@ -6,9 +6,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers: { "Content-Type": "application/json", ...init?.headers },
     cache: "no-store",
   });
-  const body = await response.json();
+  const contentType = response.headers.get("content-type") || "";
+  const body = contentType.includes("application/json")
+    ? await response.json()
+    : null;
   if (!response.ok)
-    throw new Error(body.message || "Terjadi kendala. Coba lagi sebentar.");
+    throw new Error(
+      body?.message ||
+        `API tidak dapat dijangkau (${response.status}). Periksa NEXT_PUBLIC_API_URL.`,
+    );
+  if (!body) throw new Error("Server API mengirim respons yang bukan JSON.");
   return body;
 }
 export const getQuestions = () =>

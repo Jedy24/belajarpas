@@ -29,6 +29,15 @@ backend/database/       schema dan data awal
 5. Di terminal kedua jalankan `cd frontend`, `npm install`, lalu (opsional) buat `frontend/.env.local` dengan `NEXT_PUBLIC_API_URL=http://localhost:4000/api`; jalankan `npm run dev`.
 6. Buka `http://localhost:3000`.
 
+Untuk membuat tabel dan mengisi data awal secara otomatis, jalankan dari folder `backend` setelah environment database siap:
+
+```powershell
+npm run build
+npm run db:migrate
+```
+
+Perintah migration membaca `database/schema.sql` dan `database/seed.sql`, lalu menjalankannya berurutan. Untuk Railway, jalankan `npm run db:migrate` dari shell service backend setelah deployment selesai; pastikan variabel koneksi database tersedia dan `DB_NAME=belajarpas`.
+
 ## Environment backend
 
 `PORT` (default 4000), `FRONTEND_URL` (default `http://localhost:3000`), `DB_HOST`, `DB_PORT` (default 3306), `DB_USER`, `DB_PASSWORD`, dan `DB_NAME` (default `belajarpas`). Frontend menerima `NEXT_PUBLIC_API_URL`.
